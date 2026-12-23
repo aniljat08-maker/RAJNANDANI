@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import ContactForm from "../components/ContactForm";
 import { company, links, mapEmbedUrl } from "../data/siteConfig";
 
 export default function Contact() {
@@ -21,6 +22,7 @@ export default function Contact() {
             </div>
           ))}
         </address>
+        <div className="mt-8"><ContactForm /></div>
       </div>
       <div className="glass min-h-72 overflow-hidden">
         {mapEmbedUrl

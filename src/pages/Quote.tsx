@@ -23,7 +23,7 @@ export default function Quote() {
       <div className="glass mt-4 p-5" aria-live="polite">
         <p className="font-display text-3xl text-saffron">{km > 0 ? `₹${estimate(f.vehicle, km).toLocaleString("en-IN")} (approx.)` : "Distance daalein"}</p>
         <p className="mb-4 text-white/70">Sirf estimate hai, final price may vary.</p>
-        <Link className="btn-primary" to={`/book?${new URLSearchParams({ vehicle: f.vehicle, goods: f.goods, pickup: f.pickup, drop: f.drop })}`}>Book Now</Link>
+        <Link className="btn-primary" to={`/book?${new URLSearchParams({ vehicle: f.vehicle, goods: f.goods, pickup: f.pickup, drop: f.drop, km: f.km })}`}>Book Now</Link>
       </div>
     </section>
   );

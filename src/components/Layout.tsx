@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Menu, MessageCircle, Phone, Truck, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { company, links, nav, serviceAreas, social } from "../data/siteConfig";
 
 export default function Layout() {
@@ -38,7 +39,11 @@ export default function Layout() {
         {open && <nav aria-label="Mobile" className="flex flex-col px-4 pb-4 lg:hidden">{menu}</nav>}
       </header>
 
-      <main id="main"><Outlet /></main>
+      <main id="main">
+        <Suspense fallback={<div role="status" aria-label="Loading page" className="mx-auto my-14 h-72 max-w-6xl animate-pulse rounded-2xl bg-white/5" />}>
+          <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}><Outlet /></motion.div>
+        </Suspense>
+      </main>
 
       <footer className="mt-16 border-t border-white/10 px-4 pb-28 pt-8 sm:pb-8">
         <div className="mx-auto max-w-6xl space-y-2 text-white/70">

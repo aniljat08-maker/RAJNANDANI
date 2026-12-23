@@ -1,14 +1,15 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Fleet from "./pages/Fleet";
-import Services from "./pages/Services";
-import Quote from "./pages/Quote";
-import Book from "./pages/Book";
-import Track from "./pages/Track";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
 
+const Fleet = lazy(() => import("./pages/Fleet"));
+const Services = lazy(() => import("./pages/Services"));
+const Quote = lazy(() => import("./pages/Quote"));
+const Book = lazy(() => import("./pages/Book"));
+const Track = lazy(() => import("./pages/Track"));
+const Contact = lazy(() => import("./pages/Contact"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 export default function App() {
   return (
     <Routes>

@@ -1,13 +1,17 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, lazy, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Circle } from "lucide-react";
 import { input } from "../components/Field";
 import { loadBookings } from "../lib/bookings";
+import Safe3D from "../components/three/Safe3D";
+import { use3D } from "../lib/use3D";
 import { links } from "../data/siteConfig";
 
+const RouteScene = lazy(() => import("../components/three/RouteScene"));
 const steps = ["Booking Confirmed", "Vehicle Assigned", "In Transit", "Delivered"];
 
 export default function Track() {
+  const show3D = use3D();
   const [q, setQ] = useSearchParams();
   const ref = (q.get("ref") ?? "").trim().toUpperCase();
   const [text, setText] = useState(ref);
@@ -32,6 +36,7 @@ export default function Track() {
         <div className="glass mt-6 p-5">
           <p className="rounded-lg bg-saffron p-3 font-semibold text-night">Demo status hai, live tracking nahi. Asli status WhatsApp par confirm karein.</p>
           <p className="my-3">{found.vehicle}: {found.pickup} se {found.drop}, {found.date}</p>
+          {show3D && <div className="mb-4 h-56" aria-hidden><Safe3D fallback={null}><RouteScene stage={stage} /></Safe3D></div>}
           <ol className="space-y-3">
             {steps.map((s, i) => (
               <li key={s} aria-current={i === stage ? "step" : undefined} className={`flex gap-3 ${i <= stage ? "text-white" : "text-white/40"}`}>
