@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { @apply bg-night font-body text-white antialiased; }
+h1, h2, h3 { @apply font-display; }
+:focus-visible { @apply outline outline-2 outline-offset-2 outline-electric; }
+
+@layer components {
+  .glass { @apply rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 font-semibold transition; }
+  .btn-primary { @apply btn bg-saffron text-night hover:brightness-110; }
+  .btn-ghost { @apply btn border border-electric/60 text-white hover:bg-electric/15; }
+  .road { @apply h-2 w-full animate-road; background: repeating-linear-gradient(90deg, #FF7A1A 0 40px, transparent 40px 80px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
